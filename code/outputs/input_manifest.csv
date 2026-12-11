@@ -1,0 +1,9 @@
+file,sha256
+../data/Raw Data/PM2.5/PM25_Fresno_2025.csv,550f77455175234b6a74510b8f29b7e3525aeadd4c63f5a3de7fb1be3f20b634
+../data/Raw Data/PM2.5/PM25_LosAngeles_2025.csv,d2d308449765a265f7e69ac307d2934030dc5174fe007e09d2300b8bbd93b916
+../data/Raw Data/PM2.5/PM25_Sacramento_2025.csv,1cba8defa1dcaeb11c231926645e84ff1aa8fa5d0bdd700f11594f1206c672ee
+../data/Raw Data/PM2.5/PM25_SanFrancisco_2025.csv,3d85d3232e24f3e44703f2c6a814528464b112c6df474da24ce64cf2d74e774c
+../data/Raw Data/Ozone/Ozone_Fresno_2025.csv,99ab2a56957439610a0b25ef64b27c9bf30c008e9b3f04aeb79693d1504e021b
+../data/Raw Data/Ozone/Ozone_LosAngeles_2025.csv,212091f60dd09e540b5e59e55232cd8efdd2704f4a95d81a1eeadccfbfb46acd
+../data/Raw Data/Ozone/Ozone_Sacramento_2025.csv,2a5b2cbaec8bc507d4bf1dd6e8737486c45e9417447302770588f80e63f3c03b
+../data/Raw Data/Ozone/Ozone_SanFrancisco.csv,c86267f93f7a680c00221939f56310dba0f7f2fa43c082f70e5b7da702365974

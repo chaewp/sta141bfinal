@@ -1,0 +1,9 @@
+county,pollutant,expected,available,negative_readings,missing,coverage_pct
+Fresno,Ozone,365,365,0,0,100.0
+Fresno,PM2.5,365,365,0,0,100.0
+Los Angeles,Ozone,365,365,0,0,100.0
+Los Angeles,PM2.5,365,365,0,0,100.0
+Sacramento,Ozone,365,365,0,0,100.0
+Sacramento,PM2.5,365,365,0,0,100.0
+San Francisco,Ozone,365,354,0,11,96.98630136986301
+San Francisco,PM2.5,365,348,1,17,95.34246575342466
