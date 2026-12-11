@@ -108,3 +108,37 @@ alternative = without_neg.groupby(keys, observed=True)["concentration"].mean()
 sensitivity = pd.concat([base.rename("mean_all"), alternative.rename("mean_without_negatives")], axis=1)
 sensitivity["difference"] = sensitivity.mean_without_negatives - sensitivity.mean_all
 sensitivity.to_csv(OUTPUT / "negative_value_sensitivity.csv")
+
+#sql
+
+import sqlite3
+
+# Create SQLite database
+conn = sqlite3.connect(
+    "outputs/air_quality.sqlite"
+)
+
+# Store cleaned data in SQLite
+air.to_sql(
+    "air_quality",
+    conn,
+    if_exists="replace",
+    index=False
+)
+
+print("SQLite database created")
+
+query = """
+SELECT
+    county,
+    pollutant,
+    AVG(concentration) AS average_concentration
+FROM air_quality
+GROUP BY county, pollutant;
+"""
+
+result = pd.read_sql_query(query, conn)
+print(result.to_string(index=False))
+
+conn.close()
+print("Database connection closed.")
