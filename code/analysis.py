@@ -140,6 +140,42 @@ pattern.reset_index().to_csv(
 print("\nSeasonal pattern comparison:")
 
 print(pattern.round(3).to_string())
+
+# Pair PM2.5 and ozone readings from the same county and day
+paired = air.pivot(
+    index=["county", "date", "season"],
+    columns="pollutant",
+    values="concentration"
+).dropna(subset=["PM2.5", "Ozone"]).reset_index()
+
+# Calculate annual and seasonal Pearson correlations using matched days
+correlation_rows = []
+for county, days in paired.groupby("county"):
+    for period in ["Annual", *SEASONS]:
+        sample = days if period == "Annual" else days[days["season"] == period]
+        correlation_rows.append({
+            "county": county,
+            "period": period,
+            "n": len(sample),
+            "pearson_r": sample["PM2.5"].corr(sample["Ozone"], method="pearson")
+        })
+
+correlations = pd.DataFrame(correlation_rows)
+correlations.to_csv(
+    OUTPUT / "correlations.csv",
+    index=False
+)
+
+# Display the correlations in the same order as Table 2
+correlation_table = correlations.pivot(
+    index="county",
+    columns="period",
+    values="pearson_r"
+).reindex(columns=["Annual", *SEASONS])
+
+print("\nPearson correlations between daily PM2.5 and ozone:")
+print(correlation_table.round(3).to_string())
+
 conn.close()
 
 print("\nSQL database connection closed.")
